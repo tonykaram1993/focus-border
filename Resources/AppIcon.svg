@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3A3F4A"/>
+      <stop offset="1" stop-color="#16181D"/>
+    </linearGradient>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#tile)"/>
+  <!-- window -->
+  <rect x="262" y="312" width="500" height="400" rx="56" fill="#F4F6F8"/>
+  <path d="M262 422V368a56 56 0 0 1 56-56H706a56 56 0 0 1 56 56V422Z" fill="#CBD1D9"/>
+  <circle cx="330" cy="367" r="22" fill="#FF5F57"/>
+  <circle cx="396" cy="367" r="22" fill="#FEBC2E"/>
+  <circle cx="462" cy="367" r="22" fill="#28C840"/>
+  <!-- focus border, same green as Settings.color -->
+  <rect x="233" y="283" width="558" height="458" rx="85" fill="none" stroke="#29DB59" stroke-width="58"/>
+</svg>
