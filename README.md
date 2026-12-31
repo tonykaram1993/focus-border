@@ -24,18 +24,21 @@ Or do it from the terminal, with `on` or `off`:
 
 ## Menu
 
-- **Show Border** turns the border on or off.
+The menu bar icon is a window with a green border around it.
+
+- **Show Border** turns the border on or off. While it is off, the icon's border is dark green.
 - **Thickness** goes from 2 to 10 points.
 - **Corners** sets how round the border is. macOS does not tell apps how round a window's corners are, and
   it varies by app, so pick the one that fits most of yours.
 
-The color is set in `Settings.swift`.
+The colors are set in `Settings.swift`.
 
 ## How it works
 
 - `FocusedWindow` reads the list of on-screen windows, front to back, and picks the first normal window of
   the frontmost app. It uses only window positions, never titles or contents.
 - `BorderWindow` is the transparent window that draws the border.
+- `MenuBarIcon` draws the menu bar icon.
 - `AppDelegate` keeps the border on the focused window and shows the menu. It checks 8 times a second, and
   60 times a second while you switch, move or resize windows.
 

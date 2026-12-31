@@ -13,8 +13,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         Settings.register()
 
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        statusItem.button?.image = NSImage(systemSymbolName: "macwindow",
-                                           accessibilityDescription: "Focus Border")
+        updateIcon()
         let menu = NSMenu()
         menu.delegate = self
         statusItem.menu = menu
@@ -73,6 +72,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         wake()
     }
 
+    private func updateIcon() {
+        statusItem.button?.image = MenuBarIcon.image(enabled: Settings.enabled)
+    }
+
     // MARK: Menu
 
     func menuNeedsUpdate(_ menu: NSMenu) {
@@ -108,7 +111,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(item)
     }
 
-    @objc private func toggleEnabled() { Settings.enabled.toggle(); redraw() }
+    @objc private func toggleEnabled() { Settings.enabled.toggle(); updateIcon(); redraw() }
     @objc private func setThickness(_ item: NSMenuItem) {
         Settings.thickness = item.representedObject as? Double ?? 4
         redraw()
