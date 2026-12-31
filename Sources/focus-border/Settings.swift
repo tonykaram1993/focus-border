@@ -21,4 +21,6 @@ enum Settings {
         set { defaults.set(Double(newValue), forKey: "radius") }
     }
     static let color = NSColor(srgbRed: 0.16, green: 0.86, blue: 0.35, alpha: 1)
+    /// The menu bar icon's border while the border is off.
+    static let offColor = NSColor(srgbRed: 0.08, green: 0.45, blue: 0.19, alpha: 1)
 }
