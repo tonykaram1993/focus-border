@@ -39,7 +39,8 @@ The color is set in `Settings.swift`.
 - `AppDelegate` keeps the border on the focused window and shows the menu. It checks 8 times a second, and
   60 times a second while you switch, move or resize windows.
 
-`make test` runs the tests.
+`make test` runs the tests. The app icon is drawn in `Resources/AppIcon.svg`. After changing it, run
+`make icon` to rebuild `AppIcon.icns`.
 
 ## License
 
