@@ -14,14 +14,14 @@ one.
 Needs macOS 14 or later and the Swift command line tools.
 
 ```sh
-make install    # builds, copies to ~/Applications and starts it
+make install    # builds, copies to /Applications and starts it
 ```
 
 To have it run when you log in, turn on **Start at Login** in its menu.
 Or do it from the terminal, with `on` or `off`:
 
 ```sh
-~/Applications/"Focus Border.app"/Contents/MacOS/focus-border --start-at-login on
+/Applications/"Focus Border.app"/Contents/MacOS/focus-border --start-at-login on
 ```
 
 `make uninstall` quits and removes it. Turn off **Start at Login** first.

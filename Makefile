@@ -1,5 +1,5 @@
 APP = Focus Border.app
-APPDIR ?= $(HOME)/Applications
+APPDIR ?= /Applications
 BIN = focus-border
 
 .PHONY: build icon test install uninstall clean
