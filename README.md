@@ -5,6 +5,10 @@ are side by side.
 
 The border lets clicks through and never takes focus. It needs no macOS permissions.
 
+It is hidden while the focused app is full screen, and stays on in Split View. If you set macOS to keep the
+menu bar visible in full screen, the border stays on there too, because such a window looks like a maximized
+one.
+
 ## Install
 
 Needs macOS 14 or later and the Swift command line tools.

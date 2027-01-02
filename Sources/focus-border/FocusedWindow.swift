@@ -9,18 +9,29 @@ struct FocusedWindow: Equatable {
     let frame: NSRect
 
     /// Returns the focused window, and whether the border already sits directly in front of it.
+    /// Returns nil when there is nothing to outline, such as in full screen.
     static func find(borderID: Int) -> (window: FocusedWindow, borderIsInFront: Bool)? {
         guard let app = NSWorkspace.shared.frontmostApplication,
               let list = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements],
                                                     kCGNullWindowID) as? [[String: Any]],
               let primaryHeight = NSScreen.screens.first?.frame.height
         else { return nil }
-        return pick(from: list, pid: app.processIdentifier, borderID: borderID, primaryHeight: primaryHeight)
+        let screens = NSScreen.screens.map { fullScreenArea(of: $0.frame, notch: $0.safeAreaInsets.top) }
+        return pick(from: list, pid: app.processIdentifier, borderID: borderID,
+                    primaryHeight: primaryHeight, screens: screens)
     }
 
-    /// Picks the first normal window of `pid`. `list` is ordered front to back.
-    static func pick(from list: [[String: Any]], pid: pid_t, borderID: Int,
-                     primaryHeight: CGFloat) -> (window: FocusedWindow, borderIsInFront: Bool)? {
+    /// The part of a display that a full-screen window fills: everything below the notch, if it has one.
+    static func fullScreenArea(of screen: NSRect, notch: CGFloat) -> NSRect {
+        NSRect(x: screen.minX, y: screen.minY, width: screen.width, height: screen.height - notch)
+    }
+
+    /// Picks the first normal window of `pid`, unless that app is full screen on the window's display.
+    /// `list` is ordered front to back, and `screens` holds each display's full-screen area.
+    static func pick(from list: [[String: Any]], pid: pid_t, borderID: Int, primaryHeight: CGFloat,
+                     screens: [NSRect]) -> (window: FocusedWindow, borderIsInFront: Bool)? {
+        var found: (window: FocusedWindow, borderIsInFront: Bool)?
+        var display = NSRect.zero
         var previousID: Int?
         for info in list {
             guard let id = info[kCGWindowNumber as String] as? Int else { continue }
@@ -35,8 +46,23 @@ struct FocusedWindow: Equatable {
             // The window server measures from the top left of the main display, AppKit from the bottom left.
             let frame = NSRect(x: rect.minX, y: primaryHeight - rect.maxY,
                                width: rect.width, height: rect.height)
-            return (FocusedWindow(id: id, frame: frame), previousID == borderID)
+            if found == nil {
+                guard let screen = mostCovered(screens, by: frame) else { continue }  // off every display
+                display = screen
+                found = (FocusedWindow(id: id, frame: frame), previousID == borderID)
+            }
+            // Keep looking behind the first window: a toolbar or dialog can be in front of a full-screen one.
+            if frame.contains(display) { return nil }
         }
-        return nil
+        return found
+    }
+
+    /// The display that `frame` covers most of, or nil if it is off every display.
+    private static func mostCovered(_ screens: [NSRect], by frame: NSRect) -> NSRect? {
+        func area(_ screen: NSRect) -> CGFloat {
+            let shared = screen.intersection(frame)
+            return shared.width * shared.height
+        }
+        return screens.filter { area($0) > 0 }.max { area($0) < area($1) }
     }
 }
